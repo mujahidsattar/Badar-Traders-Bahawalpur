@@ -4,9 +4,15 @@
   "description": "BADAR TRADERS BWP - Online Electronics, Laptops & Accessories Store with Cash on Delivery and Admin Panel",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node scripts/sync-public.js",
+    "dev": "node scripts/sync-public.js && wrangler dev",
+    "deploy": "node scripts/sync-public.js && wrangler deploy"
   },
   "engines": {
     "node": ">=16.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }
