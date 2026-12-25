@@ -22,12 +22,12 @@
   <meta property="og:title" content="BADAR TRADERS BWP — Laptops, Chromebooks &amp; Electronics in Pakistan">
   <meta property="og:description"
     content="Affordable Dell, HP, Lenovo laptops, Chromebooks &amp; accessories in Bahawalpur and across Pakistan. Cash on Delivery &bull; No Advance Payment.">
-  <meta property="og:image" content="https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8MzQxOTQ4fGltYWdlL3BuZ3xoZmEvaDA4LzE0MzMyNjkwMTM3MTE4LnBuZ3xjMjJjNmIyOGQxNTVkYzRiYThiNDVkNTViMGFiZmY3MDNjYzFkMzIzM2QyYTRhM2U4YTBiMDJmMjQ1NWNlOTVk/lenovo-laptop-thinkpad-t480-hero.png">
+  <meta property="og:image" content="https://badartradersbwp.com/images/products/laptops2.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BADAR TRADERS BWP — Laptops, Chromebooks &amp; Electronics">
   <meta name="twitter:description"
     content="Shop laptops, Chromebooks, mini PCs &amp; accessories in Bahawalpur &amp; all Pakistan. Cash on Delivery &bull; No Advance Payment.">
-  <meta name="twitter:image" content="https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8MzQxOTQ4fGltYWdlL3BuZ3xoZmEvaDA4LzE0MzMyNjkwMTM3MTE4LnBuZ3xjMjJjNmIyOGQxNTVkYzRiYThiNDVkNTViMGFiZmY3MDNjYzFkMzIzM2QyYTRhM2U4YTBiMDJmMjQ1NWNlOTVk/lenovo-laptop-thinkpad-t480-hero.png">
+  <meta name="twitter:image" content="https://badartradersbwp.com/images/products/laptops2.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -731,11 +731,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, #e8f0fe 0%, #d5e3fb 100%);
-      border-bottom: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
     }
 
-    .pic img,
     #catBar img {
       mix-blend-mode: multiply;
       filter: contrast(1.08) brightness(1.03) saturate(1.06);
@@ -743,10 +742,13 @@
     }
 
     .pic img {
+      display: block;
       width: auto;
       max-width: 78%;
       max-height: 132px;
       object-fit: contain;
+      opacity: 1;
+      visibility: visible;
       transition: transform .25s ease;
     }
 
@@ -1868,19 +1870,25 @@
       transform: translateY(0);
     }
 
+    .card,
+    .card.reveal,
     .card.reveal.in {
-      transform-style: preserve-3d;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+      opacity: 1 !important;
+      transform: none;
+      will-change: auto;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
     }
 
+    .card:hover,
     .card.reveal.in:hover {
       transition-delay: 0ms !important;
-      transform: perspective(1000px) translateY(-10px) rotateX(4deg) scale(1.02);
-      box-shadow: 0 24px 44px rgba(15, 23, 42, 0.14), 0 10px 22px rgba(29, 78, 216, 0.18);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.13), 0 8px 18px rgba(29, 78, 216, 0.15);
     }
 
+    .card:hover .pic img,
     .card.reveal.in:hover .pic img {
-      transform: translateY(-6px) scale(1.08);
+      transform: translateY(-4px) scale(1.06);
     }
 
     .card.reveal.in:hover .btn2 {
@@ -3575,10 +3583,11 @@
       transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
     }
 
+    .card:hover,
     .card.reveal.in:hover {
       transition-delay: 0ms !important;
       transition-duration: 0.24s;
-      transform: perspective(900px) translateY(-6px) rotateX(2deg);
+      transform: translateY(-6px);
     }
 
     /* Checkout Confirmation, Track Stepper & Admin Dashboard */
@@ -4509,49 +4518,49 @@
     /* Each product: [name, specs/details, price (PKR), verified primary image URL, verified gallery array, image source] */
     const DATA = {
       laptops: [
-        ["Dell Latitude 5490", "Core i5 8th Gen, 8GB RAM, 256GB SSD, 14\"", 42000, "https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5490/non-touch/notebooks-latitude-14-5490-nt-relsize-500-ng.psd?fmt=jpg", ["https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5490/non-touch/notebooks-latitude-14-5490-nt-relsize-500-ng.psd?fmt=jpg", "https://laptopmedia.com/wp-content/uploads/2018/04/44564361_9368990211.jpg", "https://laptopmedia.com/wp-content/uploads/2018/04/44564361_9215736652.jpg"], "Official Dell / LaptopMedia Review"],
-        ["HP EliteBook 840 G5", "Core i5 8th Gen, 8GB RAM, 256GB SSD, 14\"", 46000, "https://hp.widen.net/content/cpsbhbzm7s/webp/cpsbhbzm7s.png?w=573&h=430&dpi=72&color=ffffff00", ["https://hp.widen.net/content/cpsbhbzm7s/webp/cpsbhbzm7s.png?w=573&h=430&dpi=72&color=ffffff00"], "Official HP Product Media"],
-        ["Lenovo ThinkPad T480", "Core i5 8th Gen, 8GB RAM, 256GB SSD", 45000, "https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8MzQxOTQ4fGltYWdlL3BuZ3xoZmEvaDA4LzE0MzMyNjkwMTM3MTE4LnBuZ3xjMjJjNmIyOGQxNTVkYzRiYThiNDVkNTViMGFiZmY3MDNjYzFkMzIzM2QyYTRhM2U4YTBiMDJmMjQ1NWNlOTVk/lenovo-laptop-thinkpad-t480-hero.png", ["https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8MzQxOTQ4fGltYWdlL3BuZ3xoZmEvaDA4LzE0MzMyNjkwMTM3MTE4LnBuZ3xjMjJjNmIyOGQxNTVkYzRiYThiNDVkNTViMGFiZmY3MDNjYzFkMzIzM2QyYTRhM2U4YTBiMDJmMjQ1NWNlOTVk/lenovo-laptop-thinkpad-t480-hero.png", "https://laptopmedia.com/wp-content/uploads/2018/04/03_thinkpad_t480_hero_right_side_profile_screen_closing_hd_camera.jpg", "https://laptopmedia.com/wp-content/uploads/2018/04/05_thinkpad_t480_hero_birdseye_b_c_cover_photo_hd_camera.jpg"], "Official Lenovo / LaptopMedia Review"],
-        ["Dell Latitude 7400", "Core i7 8th Gen, 16GB RAM, 512GB SSD", 68000, "https://laptopmedia.com/wp-content/uploads/2019/08/1-37-e1572523244461.jpg", ["https://laptopmedia.com/wp-content/uploads/2019/08/1-37-e1572523244461.jpg"], "LaptopMedia Exact Model Photo"],
-        ["HP ProBook 450 G6", "Core i5 8th Gen, 8GB RAM, 256GB SSD, 15.6\"", 52000, "https://laptopmedia.com/wp-content/uploads/2019/02/HP-ProBook-450-G6_Front.jpg", ["https://laptopmedia.com/wp-content/uploads/2019/02/HP-ProBook-450-G6_Front.jpg"], "LaptopMedia Exact Model Photo"],
-        ["Mini PC (Refurbished)", "Core i5, 8GB RAM, 256GB SSD", 28000, "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/desktops/optiplex-desktops/optiplex-d13-micro/media-gallery-13-5-standard/desktop-optiplex-7020-mff-black-gallery-1.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=201&qlt=100,1&resMode=sharp2&size=201,320&chrss=full", ["https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/desktops/optiplex-desktops/optiplex-d13-micro/media-gallery-13-5-standard/desktop-optiplex-7020-mff-black-gallery-1.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=201&qlt=100,1&resMode=sharp2&size=201,320&chrss=full"], "Official Dell OptiPlex Micro (Representative)"]
+        ["Dell Latitude 5490", "Core i5 8th Gen, 8GB RAM, 256GB SSD, 14\"", 42000, "/images/products/laptops0.png", ["/images/products/laptops0.png", "https://laptopmedia.com/wp-content/uploads/2018/04/44564361_9368990211.jpg", "https://laptopmedia.com/wp-content/uploads/2018/04/44564361_9215736652.jpg"], "Official Dell / LaptopMedia Review"],
+        ["HP EliteBook 840 G5", "Core i5 8th Gen, 8GB RAM, 256GB SSD, 14\"", 46000, "/images/products/laptops1.webp", ["/images/products/laptops1.webp"], "Official HP Product Media"],
+        ["Lenovo ThinkPad T480", "Core i5 8th Gen, 8GB RAM, 256GB SSD", 45000, "/images/products/laptops2.png", ["/images/products/laptops2.png", "https://laptopmedia.com/wp-content/uploads/2018/04/03_thinkpad_t480_hero_right_side_profile_screen_closing_hd_camera.jpg", "https://laptopmedia.com/wp-content/uploads/2018/04/05_thinkpad_t480_hero_birdseye_b_c_cover_photo_hd_camera.jpg"], "Official Lenovo / LaptopMedia Review"],
+        ["Dell Latitude 7400", "Core i7 8th Gen, 16GB RAM, 512GB SSD", 68000, "/images/products/laptops3.jpg", ["/images/products/laptops3.jpg"], "LaptopMedia Exact Model Photo"],
+        ["HP ProBook 450 G6", "Core i5 8th Gen, 8GB RAM, 256GB SSD, 15.6\"", 52000, "/images/products/laptops4.jpg", ["/images/products/laptops4.jpg"], "LaptopMedia Exact Model Photo"],
+        ["Mini PC (Refurbished)", "Core i5, 8GB RAM, 256GB SSD", 28000, "/images/products/laptops5.png", ["/images/products/laptops5.png"], "Official Dell OptiPlex Micro (Representative)"]
       ],
       chromebooks: [
-        ["HP Chromebook 11 G6", "4GB RAM, 16GB storage, 11.6\"", 13500, "https://laptopmedia.com/wp-content/uploads/2018/04/44508252_1930715794.jpg", ["https://laptopmedia.com/wp-content/uploads/2018/04/44508252_1930715794.jpg"], "LaptopMedia Exact Model Photo"],
-        ["Dell Chromebook 3100", "4GB RAM, 16GB storage, 11.6\"", 14500, "https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/chromebook/chromebook-11-3100/media-gallery/laptop_latitude_11_3100_gallery_3.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=496&qlt=100,1&resMode=sharp2&size=496,320&chrss=full", ["https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/chromebook/chromebook-11-3100/media-gallery/laptop_latitude_11_3100_gallery_3.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=496&qlt=100,1&resMode=sharp2&size=496,320&chrss=full", "https://laptopmedia.com/wp-content/uploads/2020/07/1-19-e1595920042670.jpg"], "Official Dell / LaptopMedia Review"],
-        ["Lenovo Chromebook 100e", "4GB RAM, 32GB storage", 15000, "https://laptopmedia.com/wp-content/uploads/2018/02/lenovo-laptop-chromebook-100e-feature-7.jpg", ["https://laptopmedia.com/wp-content/uploads/2018/02/lenovo-laptop-chromebook-100e-feature-7.jpg"], "LaptopMedia Exact Model Photo"],
-        ["Acer Chromebook 311", "4GB RAM, 32GB storage, 11.6\"", 17500, "https://laptopmedia.com/wp-content/uploads/2021/06/photo_2021-06-03_15-33-30-e1622724055507.jpg", ["https://laptopmedia.com/wp-content/uploads/2021/06/photo_2021-06-03_15-33-30-e1622724055507.jpg"], "LaptopMedia Exact Model Photo"],
-        ["HP Chromebook 14", "4GB RAM, 32GB storage, 14\"", 21000, "https://laptopmedia.com/wp-content/uploads/2021/10/1-5.jpg", ["https://laptopmedia.com/wp-content/uploads/2021/10/1-5.jpg", "https://laptopmedia.com/wp-content/uploads/2024/09/5-28.jpg"], "LaptopMedia Exact Model Photo"]
+        ["HP Chromebook 11 G6", "4GB RAM, 16GB storage, 11.6\"", 13500, "/images/products/chromebooks0.jpg", ["/images/products/chromebooks0.jpg"], "LaptopMedia Exact Model Photo"],
+        ["Dell Chromebook 3100", "4GB RAM, 16GB storage, 11.6\"", 14500, "/images/products/chromebooks1.png", ["/images/products/chromebooks1.png", "https://laptopmedia.com/wp-content/uploads/2020/07/1-19-e1595920042670.jpg"], "Official Dell / LaptopMedia Review"],
+        ["Lenovo Chromebook 100e", "4GB RAM, 32GB storage", 15000, "/images/products/chromebooks2.jpg", ["/images/products/chromebooks2.jpg"], "LaptopMedia Exact Model Photo"],
+        ["Acer Chromebook 311", "4GB RAM, 32GB storage, 11.6\"", 17500, "/images/products/chromebooks3.jpg", ["/images/products/chromebooks3.jpg"], "LaptopMedia Exact Model Photo"],
+        ["HP Chromebook 14", "4GB RAM, 32GB storage, 14\"", 21000, "/images/products/chromebooks4.jpg", ["/images/products/chromebooks4.jpg", "https://laptopmedia.com/wp-content/uploads/2024/09/5-28.jpg"], "LaptopMedia Exact Model Photo"]
       ],
       mobile: [
-        ["Fast Charger 25W", "Type-C adapter", 1500, "https://images.samsung.com/is/image/samsung/p6pim/pk/ep-t2510xbegww/gallery/pk-25w-power-adapter-ep-t2510-518639-ep-t2510xbegww-542922453?$1164_776_PNG$", ["https://images.samsung.com/is/image/samsung/p6pim/pk/ep-t2510xbegww/gallery/pk-25w-power-adapter-ep-t2510-518639-ep-t2510xbegww-542922453?$1164_776_PNG$"], "Official Samsung 25W Adapter"],
-        ["Type-C Data Cable", "1 meter, fast charging", 450, "https://images.samsung.com/is/image/samsung/p6pim/pk/ep-da705bbegww/gallery/pk-usb-c-to-usb-c-cable-1m-ep-da705bbegww-548717959?$1164_776_PNG$", ["https://images.samsung.com/is/image/samsung/p6pim/pk/ep-da705bbegww/gallery/pk-usb-c-to-usb-c-cable-1m-ep-da705bbegww-548717959?$1164_776_PNG$", "https://images.samsung.com/is/image/samsung/p6pim/ca/ep-dn975bbegca/gallery/ca-galaxy-usb-type-c-to-type-c-cable-ep-dn975bbegca-550721734?$624_624_PNG$"], "Official Samsung USB-C Cable"],
-        ["Power Bank 10000mAh", "Dual USB output", 3200, "https://images.samsung.com/is/image/samsung/p6pim/levant/eb-p3400xuegww/gallery/levant-10ah-battery-pack-eb-p3400-eb-p3400xuegww-535148544?$624_468_PNG$", ["https://images.samsung.com/is/image/samsung/p6pim/levant/eb-p3400xuegww/gallery/levant-10ah-battery-pack-eb-p3400-eb-p3400xuegww-535148544?$624_468_PNG$"], "Official Samsung 10,000mAh Battery Pack"],
-        ["Wireless Earbuds", "Bluetooth, charging case", 2800, "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_Buds2_Pro_(Graphite).jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_Buds2_Pro_(Graphite).jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_Buds.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["Mobile Back Cover", "Silicone, specify phone model at checkout", 500, "https://commons.wikimedia.org/wiki/Special:FilePath/Clear_phone_case.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Clear_phone_case.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Mobile_phone_cover.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["Tempered Glass", "Screen protector", 300, "https://commons.wikimedia.org/wiki/Special:FilePath/Screen_protector.png?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Screen_protector.png?width=700"], "Wikimedia Commons Real Product Photo"]
+        ["Fast Charger 25W", "Type-C adapter", 1500, "/images/products/mobile0.png", ["/images/products/mobile0.png"], "Official Samsung 25W Adapter"],
+        ["Type-C Data Cable", "1 meter, fast charging", 450, "/images/products/mobile1.png", ["/images/products/mobile1.png", "https://images.samsung.com/is/image/samsung/p6pim/ca/ep-dn975bbegca/gallery/ca-galaxy-usb-type-c-to-type-c-cable-ep-dn975bbegca-550721734?$624_624_PNG$"], "Official Samsung USB-C Cable"],
+        ["Power Bank 10000mAh", "Dual USB output", 3200, "/images/products/mobile2.png", ["/images/products/mobile2.png"], "Official Samsung 10,000mAh Battery Pack"],
+        ["Wireless Earbuds", "Bluetooth, charging case", 2800, "/images/products/mobile3.png", ["/images/products/mobile3.png"], "Official Samsung Galaxy Buds FE"],
+        ["Mobile Back Cover", "Silicone, specify phone model at checkout", 500, "/images/products/mobile4.jpg", ["/images/products/mobile4.jpg"], "Verified Product Photo"],
+        ["Tempered Glass", "Screen protector", 300, "/images/products/mobile5.png", ["/images/products/mobile5.png"], "Verified Product Photo"]
       ],
       electronics: [
-        ["Bluetooth Headphones", "Over-ear, built-in mic", 3500, "https://commons.wikimedia.org/wiki/Special:FilePath/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.2.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.2.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Havit_H600BT_Bluetooth_Foldable_Headphone.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["Bluetooth Speaker", "Portable, rechargeable", 2900, "https://global.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw95da926d/JBL_GO_3_HERO_BLUE_0077_1605x1605px.png", ["https://global.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw95da926d/JBL_GO_3_HERO_BLUE_0077_1605x1605px.png", "https://global.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw50518752/1_JBL_FLIP6_HERO_GREEN_29399_x1.png"], "Official JBL Product Media"],
-        ["WiFi Router", "Dual antenna, 300Mbps", 3800, "https://commons.wikimedia.org/wiki/Special:FilePath/ASUS_Wi-Fi_Router_(48767215803).jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/ASUS_Wi-Fi_Router_(48767215803).jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Wi-fi_router.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["LED Desk Lamp", "Rechargeable study lamp", 1600, "https://commons.wikimedia.org/wiki/Special:FilePath/A_desk_lamp.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/A_desk_lamp.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Anglepoise_1227.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["HD Webcam", "720p with mic", 2500, "https://resource.logitech.com/content/dam/products/logitech/webcams/c270-hd-webcam/gallery/c270-hd-webcam-1-0224.png", ["https://resource.logitech.com/content/dam/products/logitech/webcams/c270-hd-webcam/gallery/c270-hd-webcam-1-0224.png"], "Official Logitech C270"]
+        ["Bluetooth Headphones", "Over-ear, built-in mic", 3500, "/images/products/electronics0.png", ["/images/products/electronics0.png"], "Official JBL Tune 510BT"],
+        ["Bluetooth Speaker", "Portable, rechargeable", 2900, "/images/products/electronics1.png", ["/images/products/electronics1.png", "https://global.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw50518752/1_JBL_FLIP6_HERO_GREEN_29399_x1.png"], "Official JBL Product Media"],
+        ["WiFi Router", "Dual antenna, 300Mbps", 3800, "/images/products/electronics2.png", ["/images/products/electronics2.png"], "Official TP-Link TL-WR840N"],
+        ["LED Desk Lamp", "Rechargeable study lamp", 1600, "/images/products/electronics3.png", ["/images/products/electronics3.png"], "Official Xiaomi LED Desk Lamp"],
+        ["HD Webcam", "720p with mic", 2500, "/images/products/electronics4.png", ["/images/products/electronics4.png"], "Official Logitech C270"]
       ],
       watches: [
-        ["Smart Watch Basic", "Calling, heart-rate, step counter", 2500, "https://commons.wikimedia.org/wiki/Special:FilePath/Smartwatch.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Smartwatch.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["Smart Watch AMOLED", "AMOLED display, Bluetooth calling", 5500, "https://commons.wikimedia.org/wiki/Special:FilePath/Galaxy_Watch.png?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Galaxy_Watch.png?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Galaxy_Watch.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["Smart Watch Sport", "Sports modes, water resistant", 4200, "https://commons.wikimedia.org/wiki/Special:FilePath/Iwatch.png?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Iwatch.png?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["Fitness Band", "Activity and sleep tracking", 1900, "https://commons.wikimedia.org/wiki/Special:FilePath/AmazfitBand7.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/AmazfitBand7.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Fitbit_Alta_HR.jpg?width=700"], "Wikimedia Commons Real Product Photo"]
+        ["Smart Watch Basic", "Calling, heart-rate, step counter", 2500, "/images/products/watches0.png", ["/images/products/watches0.png"], "Official Redmi Watch 5 Active"],
+        ["Smart Watch AMOLED", "AMOLED display, Bluetooth calling", 5500, "/images/products/watches1.png", ["/images/products/watches1.png"], "Official Xiaomi Smart Watch AMOLED"],
+        ["Smart Watch Sport", "Sports modes, water resistant", 4200, "/images/products/watches2.png", ["/images/products/watches2.png"], "Official Xiaomi Sport Watch"],
+        ["Fitness Band", "Activity and sleep tracking", 1900, "/images/products/watches3.png", ["/images/products/watches3.png"], "Official Samsung Galaxy Fit3"]
       ],
       computer: [
-        ["Wireless Keyboard & Mouse", "2.4GHz combo", 2800, "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-1-new.png", ["https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-1-new.png", "https://resource.logitech.com/w_1600,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-2-new.png", "https://resource.logitech.com/w_1600,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-4-new.png"], "Official Logitech MK270 Combo"],
-        ["Wireless Mouse", "Silent click", 900, "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m185/gallery/2025-update-assets/m185-grey-top-angle-1.png", ["https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m185/gallery/2025-update-assets/m185-grey-top-angle-1.png"], "Official Logitech M185"],
-        ["USB Keyboard", "Full size, wired", 1100, "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/k120/gallery/k120-gallery-03-new.png", ["https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/k120/gallery/k120-gallery-03-new.png"], "Official Logitech K120"],
-        ["Laptop Charger", "Compatible by laptop model", 1800, "https://commons.wikimedia.org/wiki/Special:FilePath/Notebook-Computer-AC-Adapter.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Notebook-Computer-AC-Adapter.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_65W_20V_AC_adapter_(FRU_42T5283)_for_ThinkPad_laptops.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["USB Flash Drive 64GB", "USB 3.0", 1400, "https://commons.wikimedia.org/wiki/Special:FilePath/USB_flash_drive_SanDisk.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/USB_flash_drive_SanDisk.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Kingston_USB_flash_drive.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["Laptop Bag", "15.6\" padded bag", 1700, "https://commons.wikimedia.org/wiki/Special:FilePath/Laptop_bag.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/Laptop_bag.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/Ghost_Backpack.jpg?width=700"], "Wikimedia Commons Real Product Photo"],
-        ["SSD 256GB", "SATA 2.5\"", 6500, "https://commons.wikimedia.org/wiki/Special:FilePath/A_SATA_SSD.jpg?width=700", ["https://commons.wikimedia.org/wiki/Special:FilePath/A_SATA_SSD.jpg?width=700", "https://commons.wikimedia.org/wiki/Special:FilePath/SSD_SATA_e_adattatore.jpg?width=700"], "Wikimedia Commons Real Product Photo"]
+        ["Wireless Keyboard & Mouse", "2.4GHz combo", 2800, "/images/products/computer0.png", ["/images/products/computer0.png", "https://resource.logitech.com/w_1600,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-2-new.png", "https://resource.logitech.com/w_1600,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-4-new.png"], "Official Logitech MK270 Combo"],
+        ["Wireless Mouse", "Silent click", 900, "/images/products/computer1.png", ["/images/products/computer1.png"], "Official Logitech M185"],
+        ["USB Keyboard", "Full size, wired", 1100, "/images/products/computer2.png", ["/images/products/computer2.png"], "Official Logitech K120"],
+        ["Laptop Charger", "Compatible by laptop model", 1800, "/images/products/computer3.png", ["/images/products/computer3.png"], "Official Dell 65W Adapter"],
+        ["USB Flash Drive 64GB", "USB 3.0", 1400, "/images/products/computer4.jpg", ["/images/products/computer4.jpg"], "Verified SanDisk USB 3.0"],
+        ["Laptop Bag", "15.6\" padded bag", 1700, "/images/products/computer5.jpg", ["/images/products/computer5.jpg"], "Verified Product Photo"],
+        ["SSD 256GB", "SATA 2.5\"", 6500, "/images/products/computer6.jpg", ["/images/products/computer6.jpg"], "Verified SATA 2.5\" SSD"]
       ]
     };
     /* ====== END OF PRODUCT DATA ====== */
@@ -4597,7 +4606,7 @@
       const badge = CAT_BADGE[p.cat] || 'FEATURED';
       const noImgHTML = `<div class="no-img-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>NO IMAGE AVAILABLE</span></div>`;
       const picMedia = p.img
-        ? `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.outerHTML=this.dataset.noimg" data-noimg="${esc(noImgHTML)}">`
+        ? `<img src="${p.img}" alt="${esc(p.name)}" decoding="async" onerror="this.outerHTML=this.dataset.noimg" data-noimg="${esc(noImgHTML)}">`
         : noImgHTML;
       return `<div class="card" data-pid="${p.id}">
         <div class="pic">

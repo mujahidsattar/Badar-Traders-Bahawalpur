@@ -22,3 +22,10 @@ for (const [src, dest] of files) {
   fs.copyFileSync(srcPath, destPath);
   console.log(`Synced ${src} -> public/${dest}`);
 }
+
+const imagesSrc = path.join(ROOT, 'images');
+const imagesDest = path.join(PUBLIC_DIR, 'images');
+if (fs.existsSync(imagesSrc)) {
+  fs.cpSync(imagesSrc, imagesDest, { recursive: true });
+  console.log('Synced images/ -> public/images/');
+}
