@@ -9,7 +9,8 @@ fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 const files = [
   ['badar-traders-website.html', 'index.html'],
   ['admin.html', 'admin.html'],
-  ['robots.txt', 'robots.txt']
+  ['robots.txt', 'robots.txt'],
+  ['sitemap.xml', 'sitemap.xml']
 ];
 
 for (const [src, dest] of files) {
