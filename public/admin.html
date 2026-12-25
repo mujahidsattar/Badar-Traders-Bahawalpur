@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BADAR TRADERS BWP — Admin Orders Panel</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --slate: #475569;
+      --blue: #1d4ed8;
+      --cyan: #06b6d4;
+      --green: #0f9d58;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0b1220 0%, #172554 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.25);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #f4f1ea, #cfc7b8);
+      border: 1.5px solid #c99e32;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #0f172a;
+      font-size: 16px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 900; letter-spacing: 0.01em; }
+    .brand span { font-size: 11px; color: #93c5fd; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 0;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-dark { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); }
+    .btn-red { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .wrap { max-width: 1280px; margin: 28px auto; padding: 0 20px; }
+
+    .login-card {
+      max-width: 420px;
+      margin: 64px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 26px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1);
+    }
+    .login-card h2 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+    .login-card p { font-size: 13.5px; color: var(--slate); margin-bottom: 18px; }
+    .field {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .field:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .err { color: #dc2626; font-size: 13px; font-weight: 700; margin-bottom: 10px; min-height: 18px; }
+
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .stat small { display: block; font-size: 11.5px; font-weight: 800; color: var(--slate); text-transform: uppercase; margin-bottom: 6px; }
+    .stat b { font-size: 24px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tools input, .tools select {
+      height: 40px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+      font-size: 13.5px;
+    }
+    .tools input { flex: 1; min-width: 240px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-size: 11.5px; color: var(--slate); text-transform: uppercase; letter-spacing: 0.05em; }
+    .muted { color: var(--slate); font-size: 12px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .badge.Pending { background: #fef3c7; color: #92400e; }
+    .badge.Confirmed { background: #dbeafe; color: #1e40af; }
+    .badge.Dispatched { background: #e0e7ff; color: #3730a3; }
+    .badge.Delivered { background: #dcfce7; color: #166534; }
+    .badge.Cancelled { background: #fee2e2; color: #991b1b; }
+    .sel-status {
+      margin-top: 6px;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+    }
+    .empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--slate);
+      font-weight: 600;
+    }
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    .adm-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .adm-tab { padding: 9px 16px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font: inherit; font-size: 13.5px; font-weight: 800; color: var(--slate); cursor: pointer; }
+    .adm-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .img-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .img-thumb-box { height: 140px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
+    .img-thumb-box img { max-width: 100%; max-height: 120px; object-fit: contain; }
+    .img-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .img-badge.ok { background: #dcfce7; color: #166534; }
+    .img-badge.miss { background: #fee2e2; color: #991b1b; }
+    .img-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 120; }
+    .img-modal.open { display: flex; }
+    .img-modal-box { width: min(620px, 100%); max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px rgba(2, 6, 23, 0.35); }
+    .gal-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+    .gal-item { position: relative; width: 84px; height: 84px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; padding: 4px; display: grid; place-items: center; }
+    .gal-item img { max-width: 100%; max-height: 74px; object-fit: contain; }
+    .gal-del { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #dc2626; color: #fff; font-weight: 800; cursor: pointer; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">BT</div>
+      <div>
+        <h1>BADAR TRADERS BWP</h1>
+        <span>Separate Admin Orders Panel</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-dark" href="badar-traders-website.html">&larr; Back to Store</a>
+      <button id="logoutBtn" class="btn btn-red" type="button" style="display:none">Logout</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="app"></main>
+  <div id="imgModal" class="img-modal" aria-hidden="true">
+    <div class="img-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 id="imTitle" style="font-size:18px;font-weight:900">Edit Product Images</h3>
+        <button id="imClose" type="button" class="btn btn-dark" style="height:32px;padding:0 12px">&times;</button>
+      </div>
+      <div id="imMeta" class="muted" style="margin-bottom:12px"></div>
+      <label style="display:block;font-size:12.5px;font-weight:800;margin-bottom:6px">Upload Real Product Photo(s) (PNG / JPG / WebP):</label>
+      <input id="imFile" type="file" accept="image/*" multiple class="field" style="padding-top:9px;margin-bottom:10px">
+      <label style="display:block;font-size:12.5px;font-weight:800;margin-bottom:6px">Current Gallery Photos:</label>
+      <div id="imGal" class="gal-list"></div>
+      <label style="display:block;font-size:12.5px;font-weight:800;margin:10px 0 6px">Or Add Verified Image URL:</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input id="imUrl" type="url" class="field" placeholder="https://..." style="margin:0;flex:1">
+        <button id="imAddUrl" type="button" class="btn btn-blue" style="height:44px">Add URL</button>
+      </div>
+      <label style="display:block;font-size:12.5px;font-weight:800;margin-bottom:6px">Image Source / Attribution:</label>
+      <input id="imSource" type="text" class="field" placeholder="e.g. Official Dell Media / Store Original Photo">
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button id="imSave" type="button" class="btn btn-green" style="height:40px">Save Product Images</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script>
+    const ADMIN_KEY = 'bt_admin_pin';
+    const STATUSES = ['Pending', 'Confirmed', 'Dispatched', 'Delivered', 'Cancelled'];
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const rs = n => 'Rs ' + (Number(n) || 0).toLocaleString('en-PK');
+
+    try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) { }
+    let pin = '';
+    let orders = [];
+    let backendOnline = false;
+    let searchQ = '';
+    let filterStatus = 'All';
+    let timer = null;
+    let adminTab = 'orders';
+    let imgFilter = 'all';
+    let imgCatFilter = 'all';
+    let customImages = {};
+    let editPid = null;
+    let editGallery = [];
+
+    const CATALOG = [
+      { id: 'laptops0', cat: 'laptops', name: 'Dell Latitude 5490', sku: 'SKU-00265', defImg: 'https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5490/non-touch/notebooks-latitude-14-5490-nt-relsize-500-ng.psd?fmt=jpg', defGal: ['https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5490/non-touch/notebooks-latitude-14-5490-nt-relsize-500-ng.psd?fmt=jpg', 'https://laptopmedia.com/wp-content/uploads/2018/04/44564361_9368990211.jpg', 'https://laptopmedia.com/wp-content/uploads/2018/04/44564361_9215736652.jpg'], defSrc: 'Official Dell / LaptopMedia Review' },
+      { id: 'laptops1', cat: 'laptops', name: 'HP EliteBook 840 G5', sku: 'SKU-00266', defImg: 'https://hp.widen.net/content/cpsbhbzm7s/webp/cpsbhbzm7s.png?w=573&h=430&dpi=72&color=ffffff00', defGal: ['https://hp.widen.net/content/cpsbhbzm7s/webp/cpsbhbzm7s.png?w=573&h=430&dpi=72&color=ffffff00'], defSrc: 'Official HP Product Media' },
+      { id: 'laptops2', cat: 'laptops', name: 'Lenovo ThinkPad T480', sku: 'SKU-00267', defImg: 'https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8MzQxOTQ4fGltYWdlL3BuZ3xoZmEvaDA4LzE0MzMyNjkwMTM3MTE4LnBuZ3xjMjJjNmIyOGQxNTVkYzRiYThiNDVkNTViMGFiZmY3MDNjYzFkMzIzM2QyYTRhM2U4YTBiMDJmMjQ1NWNlOTVk/lenovo-laptop-thinkpad-t480-hero.png', defGal: ['https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8MzQxOTQ4fGltYWdlL3BuZ3xoZmEvaDA4LzE0MzMyNjkwMTM3MTE4LnBuZ3xjMjJjNmIyOGQxNTVkYzRiYThiNDVkNTViMGFiZmY3MDNjYzFkMzIzM2QyYTRhM2U4YTBiMDJmMjQ1NWNlOTVk/lenovo-laptop-thinkpad-t480-hero.png', 'https://laptopmedia.com/wp-content/uploads/2018/04/03_thinkpad_t480_hero_right_side_profile_screen_closing_hd_camera.jpg', 'https://laptopmedia.com/wp-content/uploads/2018/04/05_thinkpad_t480_hero_birdseye_b_c_cover_photo_hd_camera.jpg'], defSrc: 'Official Lenovo / LaptopMedia Review' },
+      { id: 'laptops3', cat: 'laptops', name: 'Dell Latitude 7400', sku: 'SKU-00268', defImg: 'https://laptopmedia.com/wp-content/uploads/2019/08/1-37-e1572523244461.jpg', defGal: ['https://laptopmedia.com/wp-content/uploads/2019/08/1-37-e1572523244461.jpg'], defSrc: 'LaptopMedia Exact Model Photo' },
+      { id: 'laptops4', cat: 'laptops', name: 'HP ProBook 450 G6', sku: 'SKU-00269', defImg: 'https://laptopmedia.com/wp-content/uploads/2019/02/HP-ProBook-450-G6_Front.jpg', defGal: ['https://laptopmedia.com/wp-content/uploads/2019/02/HP-ProBook-450-G6_Front.jpg'], defSrc: 'LaptopMedia Exact Model Photo' },
+      { id: 'laptops5', cat: 'laptops', name: 'Mini PC (Refurbished)', sku: 'SKU-00270', defImg: 'https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/desktops/optiplex-desktops/optiplex-d13-micro/media-gallery-13-5-standard/desktop-optiplex-7020-mff-black-gallery-1.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=201&qlt=100,1&resMode=sharp2&size=201,320&chrss=full', defGal: ['https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/desktops/optiplex-desktops/optiplex-d13-micro/media-gallery-13-5-standard/desktop-optiplex-7020-mff-black-gallery-1.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=201&qlt=100,1&resMode=sharp2&size=201,320&chrss=full'], defSrc: 'Official Dell OptiPlex Micro' },
+      { id: 'chromebooks0', cat: 'chromebooks', name: 'HP Chromebook 11 G6', sku: 'SKU-00271', defImg: 'https://laptopmedia.com/wp-content/uploads/2018/04/44508252_1930715794.jpg', defGal: ['https://laptopmedia.com/wp-content/uploads/2018/04/44508252_1930715794.jpg'], defSrc: 'LaptopMedia Exact Model Photo' },
+      { id: 'chromebooks1', cat: 'chromebooks', name: 'Dell Chromebook 3100', sku: 'SKU-00272', defImg: 'https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/chromebook/chromebook-11-3100/media-gallery/laptop_latitude_11_3100_gallery_3.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=496&qlt=100,1&resMode=sharp2&size=496,320&chrss=full', defGal: ['https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/chromebook/chromebook-11-3100/media-gallery/laptop_latitude_11_3100_gallery_3.psd?fmt=png-alpha&pscan=auto&scl=1&hei=320&wid=496&qlt=100,1&resMode=sharp2&size=496,320&chrss=full', 'https://laptopmedia.com/wp-content/uploads/2020/07/1-19-e1595920042670.jpg'], defSrc: 'Official Dell / LaptopMedia Review' },
+      { id: 'chromebooks2', cat: 'chromebooks', name: 'Lenovo Chromebook 100e', sku: 'SKU-00273', defImg: 'https://laptopmedia.com/wp-content/uploads/2018/02/lenovo-laptop-chromebook-100e-feature-7.jpg', defGal: ['https://laptopmedia.com/wp-content/uploads/2018/02/lenovo-laptop-chromebook-100e-feature-7.jpg'], defSrc: 'LaptopMedia Exact Model Photo' },
+      { id: 'chromebooks3', cat: 'chromebooks', name: 'Acer Chromebook 311', sku: 'SKU-00274', defImg: 'https://laptopmedia.com/wp-content/uploads/2021/06/photo_2021-06-03_15-33-30-e1622724055507.jpg', defGal: ['https://laptopmedia.com/wp-content/uploads/2021/06/photo_2021-06-03_15-33-30-e1622724055507.jpg'], defSrc: 'LaptopMedia Exact Model Photo' },
+      { id: 'chromebooks4', cat: 'chromebooks', name: 'HP Chromebook 14', sku: 'SKU-00275', defImg: 'https://laptopmedia.com/wp-content/uploads/2021/10/1-5.jpg', defGal: ['https://laptopmedia.com/wp-content/uploads/2021/10/1-5.jpg', 'https://laptopmedia.com/wp-content/uploads/2024/09/5-28.jpg'], defSrc: 'LaptopMedia Exact Model Photo' },
+      { id: 'mobile0', cat: 'mobile', name: 'Fast Charger 25W', sku: 'SKU-00276', defImg: 'https://images.samsung.com/is/image/samsung/p6pim/pk/ep-t2510xbegww/gallery/pk-25w-power-adapter-ep-t2510-518639-ep-t2510xbegww-542922453?$1164_776_PNG$', defGal: ['https://images.samsung.com/is/image/samsung/p6pim/pk/ep-t2510xbegww/gallery/pk-25w-power-adapter-ep-t2510-518639-ep-t2510xbegww-542922453?$1164_776_PNG$'], defSrc: 'Official Samsung 25W Adapter' },
+      { id: 'mobile1', cat: 'mobile', name: 'Type-C Data Cable', sku: 'SKU-00277', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'mobile2', cat: 'mobile', name: 'Power Bank 10000mAh', sku: 'SKU-00278', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'mobile3', cat: 'mobile', name: 'Wireless Earbuds', sku: 'SKU-00279', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'mobile4', cat: 'mobile', name: 'Mobile Back Cover', sku: 'SKU-00280', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'mobile5', cat: 'mobile', name: 'Tempered Glass', sku: 'SKU-00281', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'electronics0', cat: 'electronics', name: 'Bluetooth Headphones', sku: 'SKU-00282', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'electronics1', cat: 'electronics', name: 'Bluetooth Speaker', sku: 'SKU-00283', defImg: 'https://global.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw95da926d/JBL_GO_3_HERO_BLUE_0077_1605x1605px.png', defGal: ['https://global.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw95da926d/JBL_GO_3_HERO_BLUE_0077_1605x1605px.png', 'https://global.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw50518752/1_JBL_FLIP6_HERO_GREEN_29399_x1.png'], defSrc: 'Official JBL Product Media' },
+      { id: 'electronics2', cat: 'electronics', name: 'WiFi Router', sku: 'SKU-00284', defImg: 'https://static.tp-link.com/TL-WR841N(UN)14.0-A_normal_1584497163963a.png', defGal: ['https://static.tp-link.com/TL-WR841N(UN)14.0-A_normal_1584497163963a.png', 'https://static.tp-link.com/TL-WR841N_EU_14.0_01_normal_1524475416205s.jpg'], defSrc: 'Official TP-Link TL-WR841N' },
+      { id: 'electronics3', cat: 'electronics', name: 'LED Desk Lamp', sku: 'SKU-00285', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'electronics4', cat: 'electronics', name: 'HD Webcam', sku: 'SKU-00286', defImg: 'https://resource.logitech.com/content/dam/products/logitech/webcams/c270-hd-webcam/gallery/c270-hd-webcam-1-0224.png', defGal: ['https://resource.logitech.com/content/dam/products/logitech/webcams/c270-hd-webcam/gallery/c270-hd-webcam-1-0224.png'], defSrc: 'Official Logitech C270' },
+      { id: 'watches0', cat: 'watches', name: 'Smart Watch Basic', sku: 'SKU-00287', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'watches1', cat: 'watches', name: 'Smart Watch AMOLED', sku: 'SKU-00288', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'watches2', cat: 'watches', name: 'Smart Watch Sport', sku: 'SKU-00289', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'watches3', cat: 'watches', name: 'Fitness Band', sku: 'SKU-00290', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'computer0', cat: 'computer', name: 'Wireless Keyboard & Mouse', sku: 'SKU-00291', defImg: 'https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-1-new.png', defGal: ['https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-1-new.png', 'https://resource.logitech.com/w_1600,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-2-new.png', 'https://resource.logitech.com/w_1600,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-gallery-4-new.png'], defSrc: 'Official Logitech MK270 Combo' },
+      { id: 'computer1', cat: 'computer', name: 'Wireless Mouse', sku: 'SKU-00292', defImg: 'https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m185/gallery/2025-update-assets/m185-grey-top-angle-1.png', defGal: ['https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m185/gallery/2025-update-assets/m185-grey-top-angle-1.png'], defSrc: 'Official Logitech M185' },
+      { id: 'computer2', cat: 'computer', name: 'USB Keyboard', sku: 'SKU-00293', defImg: 'https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/k120/gallery/k120-gallery-03-new.png', defGal: ['https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/k120/gallery/k120-gallery-03-new.png'], defSrc: 'Official Logitech K120' },
+      { id: 'computer3', cat: 'computer', name: 'Laptop Charger', sku: 'SKU-00294', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'computer4', cat: 'computer', name: 'USB Flash Drive 64GB', sku: 'SKU-00295', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'computer5', cat: 'computer', name: 'Laptop Bag', sku: 'SKU-00296', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' },
+      { id: 'computer6', cat: 'computer', name: 'SSD 256GB', sku: 'SKU-00297', defImg: '', defGal: [], defSrc: 'Needs Verified Product Photo' }
+    ];
+
+    async function fetchCustomImages() {
+      try {
+        const res = await fetch('/api/products/images');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ok && data.products) customImages = data.products;
+        }
+      } catch (e) { }
+      if (adminTab === 'images') paintImageAudit();
+    }
+
+    function resolvedItem(c) {
+      const ov = customImages[c.id];
+      const img = (ov && ov.primary) ? ov.primary : c.defImg;
+      const gal = (ov && Array.isArray(ov.gallery) && ov.gallery.length) ? ov.gallery : (c.defGal || (img ? [img] : []));
+      const src = (ov && ov.source) ? ov.source : c.defSrc;
+      return { ...c, img, gal, src, hasImg: !!img };
+    }
+
+    function paintImageAudit() {
+      const items = CATALOG.map(resolvedItem);
+      const verified = items.filter(i => i.hasImg).length;
+      const missing = items.length - verified;
+      const cats = new Set(items.map(i => i.cat)).size;
+      const stats = $('#imgStats');
+      if (stats) {
+        stats.innerHTML = `
+          <div class="stat"><small>Total Products</small><b>${items.length}</b></div>
+          <div class="stat"><small>Total Categories</small><b>${cats}</b></div>
+          <div class="stat"><small>Verified Real Photos</small><b style="color:#15803d">${verified}</b></div>
+          <div class="stat"><small>Needs Image Upload</small><b style="color:#b91c1c">${missing}</b></div>`;
+      }
+      const list = items.filter(i => {
+        if (imgFilter === 'missing' && i.hasImg) return false;
+        if (imgFilter === 'verified' && !i.hasImg) return false;
+        if (imgCatFilter !== 'all' && i.cat !== imgCatFilter) return false;
+        return true;
+      });
+      const grid = $('#imgGrid');
+      if (!grid) return;
+      grid.innerHTML = list.map(i => `
+        <div class="img-card">
+          <div class="img-thumb-box">
+            ${i.hasImg ? `<img src="${esc(i.img)}" alt="${esc(i.name)}">` : `<span class="muted">NO IMAGE AVAILABLE</span>`}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="img-badge ${i.hasImg ? 'ok' : 'miss'}">${i.hasImg ? 'Verified (' + i.gal.length + ')' : 'Needs Image'}</span>
+            <span class="muted">${esc(i.sku)}</span>
+          </div>
+          <b>${esc(i.name)}</b>
+          <div class="muted" style="font-size:11.5px">${esc(i.cat)} &bull; ${esc(i.src)}</div>
+          <button type="button" class="btn btn-blue" data-edit-img="${esc(i.id)}" style="justify-content:center">Upload / Edit Photos</button>
+        </div>`).join('');
+    }
+
+    function openImgEditor(pid) {
+      const c = CATALOG.find(x => x.id === pid);
+      if (!c) return;
+      const item = resolvedItem(c);
+      editPid = pid;
+      editGallery = [...item.gal];
+      $('#imTitle').textContent = `Edit Images — ${item.name}`;
+      $('#imMeta').textContent = `${item.sku} • Category: ${item.cat}`;
+      $('#imSource').value = item.src === 'Needs Verified Product Photo' ? '' : item.src;
+      $('#imUrl').value = '';
+      $('#imFile').value = '';
+      paintModalGallery();
+      $('#imgModal').classList.add('open');
+      $('#imgModal').setAttribute('aria-hidden', 'false');
+    }
+
+    function paintModalGallery() {
+      const box = $('#imGal');
+      if (!box) return;
+      box.innerHTML = editGallery.length
+        ? editGallery.map((u, idx) => `<div class="gal-item"><img src="${esc(u)}" alt="Angle ${idx + 1}"><button type="button" class="gal-del" data-rm-gal="${idx}">&times;</button></div>`).join('')
+        : '<span class="muted">No photos yet. Upload real product photos above.</span>';
+    }
+
+    let toastTm;
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTm);
+      toastTm = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function loadLocalOrders() {
+      try {
+        const list = JSON.parse(localStorage.getItem('bt_orders'));
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+
+    function saveLocalOrders(list) {
+      try { localStorage.setItem('bt_orders', JSON.stringify(list)); } catch (e) { }
+    }
+
+    async function fetchOrders() {
+      if (!pin) return;
+      try {
+        const res = await fetch('/api/orders', { headers: { 'x-admin-pin': pin } });
+        if (res.status === 401) {
+          pin = '';
+          sessionStorage.removeItem(ADMIN_KEY);
+          renderLogin('Session expired or incorrect password.');
+          return;
+        }
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ok && Array.isArray(data.orders)) {
+            orders = data.orders;
+            backendOnline = true;
+            paintDashboard();
+            return;
+          }
+        }
+      } catch (e) { }
+      backendOnline = false;
+      orders = loadLocalOrders();
+      paintDashboard();
+    }
+
+    function renderLogin(errText = '') {
+      $('#logoutBtn').style.display = 'none';
+      if (timer) { clearInterval(timer); timer = null; }
+      $('#app').innerHTML = `
+        <div class="login-card">
+          <h2>Admin Login</h2>
+          <p>Enter your admin password to manage customer Cash on Delivery orders.</p>
+          <form id="loginForm">
+            <input class="field" type="password" id="pwdInput" placeholder="Enter Admin Password" autocomplete="current-password" required autofocus>
+            <div class="err" id="loginErr">${esc(errText)}</div>
+            <button class="btn btn-blue" type="submit" style="width:100%;height:42px;justify-content:center">Sign In to Admin Panel</button>
+          </form>
+        </div>`;
+      $('#loginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const val = ($('#pwdInput').value || '').trim();
+        let ok = false;
+        let serverAnswered = false;
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin: val })
+          });
+          serverAnswered = true;
+          ok = res.status === 200;
+        } catch (err) { }
+        if (!serverAnswered) {
+          $('#loginErr').textContent = 'Server offline. Please start node server.js to log in.';
+          return;
+        }
+        if (!ok) {
+          $('#loginErr').textContent = 'Incorrect password. Please try again.';
+          return;
+        }
+        pin = val;
+        renderDashboard();
+      });
+    }
+
+    function paintDashboard() {
+      const modeEl = $('#modePill');
+      if (modeEl) modeEl.textContent = backendOnline ? 'Live Backend Connected (orders.json)' : 'Local Browser Storage Mode';
+
+      const totalSales = orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + (Number(o.total) || 0), 0);
+      const pending = orders.filter(o => o.status === 'Pending').length;
+      const completed = orders.filter(o => o.status === 'Dispatched' || o.status === 'Delivered').length;
+
+      const statsEl = $('#statsBox');
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="stat"><small>Total Orders</small><b>${orders.length}</b></div>
+          <div class="stat"><small>Pending Orders</small><b>${pending}</b></div>
+          <div class="stat"><small>Dispatched / Delivered</small><b>${completed}</b></div>
+          <div class="stat"><small>Total Sales (PKR)</small><b>${rs(totalSales)}</b></div>`;
+      }
+
+      const q = searchQ.trim().toLowerCase();
+      const filtered = orders.filter(o => {
+        if (filterStatus !== 'All' && o.status !== filterStatus) return false;
+        if (!q) return true;
+        return (o.id + ' ' + o.name + ' ' + o.phone + ' ' + o.city + ' ' + o.address).toLowerCase().includes(q);
+      });
+
+      const listEl = $('#ordersBox');
+      if (!listEl) return;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">No orders found yet. Customer orders placed on the store will appear here.</div>';
+        return;
+      }
+
+      listEl.innerHTML = `<div class="table-wrap"><table>
+        <thead><tr><th>Order ID &amp; Date</th><th>Customer Details</th><th>Purchased Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>${filtered.map(o => {
+          const dt = o.createdAt ? new Date(o.createdAt).toLocaleString('en-PK') : '';
+          const waPhone = (o.phone || '').replace(/\s+/g, '').replace(/^0/, '92');
+          const waText = encodeURIComponent(`Hello ${o.name}! Your Badar Traders BWP order ${o.id} is currently ${o.status}.`);
+          return `<tr>
+            <td><b>${esc(o.id)}</b><div class="muted">${esc(dt)}</div></td>
+            <td>
+              <b>${esc(o.name)}</b>
+              <div><a href="tel:${esc(o.phone)}" style="color:#1d4ed8;font-weight:700">${esc(o.phone)}</a> &bull; ${esc(o.city)}</div>
+              <div class="muted">${esc(o.address)}</div>
+              ${o.notes ? `<div class="muted"><b>Note:</b> ${esc(o.notes)}</div>` : ''}
+            </td>
+            <td>${(o.items || []).map(it => `<div><b>${it.qty}x</b> ${esc(it.name)} <span class="muted">(${rs(it.price)})</span></div>`).join('')}</td>
+            <td><b>${rs(o.total)}</b><div class="muted">Cash on Delivery</div></td>
+            <td>
+              <span class="badge ${esc(o.status)}">${esc(o.status)}</span>
+              <div><select class="sel-status" data-status-id="${esc(o.id)}">${STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></div>
+            </td>
+            <td style="white-space:nowrap">
+              <a class="btn btn-green" style="height:30px;font-size:12px;margin-bottom:6px" href="https://wa.me/${esc(waPhone)}?text=${waText}" target="_blank" rel="noopener">WhatsApp</a><br>
+              <button class="btn btn-red" style="height:30px;font-size:12px" type="button" data-del-id="${esc(o.id)}">Delete</button>
+            </td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>`;
+    }
+
+    function renderDashboard() {
+      $('#logoutBtn').style.display = 'inline-flex';
+      $('#app').innerHTML = `
+        <div class="adm-tabs">
+          <button type="button" class="adm-tab ${adminTab === 'orders' ? 'active' : ''}" id="tabOrders">Orders Dashboard</button>
+          <button type="button" class="adm-tab ${adminTab === 'images' ? 'active' : ''}" id="tabImages">Product Images &amp; Audit</button>
+        </div>
+        <div id="ordersPane" style="display:${adminTab === 'orders' ? 'block' : 'none'}">
+          <div class="dash-head">
+            <div>
+              <h2 style="font-size:24px;font-weight:900">Orders Management</h2>
+              <p class="muted">View, update, export, and manage all customer Cash on Delivery orders.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span id="modePill" class="mode-pill">Connecting...</span>
+              <button id="refreshBtn" class="btn btn-blue" type="button">Refresh</button>
+              <button id="csvBtn" class="btn btn-dark" type="button">Export CSV</button>
+            </div>
+          </div>
+          <div id="statsBox" class="stats"></div>
+          <div class="tools">
+            <input id="searchInput" type="search" placeholder="Search by Order ID, customer name, phone, or city..." value="${esc(searchQ)}">
+            <select id="statusFilter">${['All', ...STATUSES].map(st => `<option value="${st}" ${filterStatus === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+          </div>
+          <div id="ordersBox"><div class="empty">Loading orders...</div></div>
+        </div>
+        <div id="imagesPane" style="display:${adminTab === 'images' ? 'block' : 'none'}">
+          <div class="dash-head">
+            <div>
+              <h2 style="font-size:24px;font-weight:900">Website-Wide Product Image Audit</h2>
+              <p class="muted">Upload real product photographs and manage multi-angle galleries for every item.</p>
+            </div>
+          </div>
+          <div id="imgStats" class="stats"></div>
+          <div class="tools">
+            <select id="imgFilterSel">
+              <option value="all" ${imgFilter === 'all' ? 'selected' : ''}>All Products</option>
+              <option value="missing" ${imgFilter === 'missing' ? 'selected' : ''}>Needs Image Upload</option>
+              <option value="verified" ${imgFilter === 'verified' ? 'selected' : ''}>Verified Real Photos</option>
+            </select>
+            <select id="imgCatSel">
+              <option value="all">All Categories</option>
+              <option value="laptops">Laptops</option>
+              <option value="chromebooks">Chromebooks</option>
+              <option value="mobile">Mobile &amp; Accessories</option>
+              <option value="electronics">Other Electronics</option>
+              <option value="watches">Smartwatches</option>
+              <option value="computer">Computer Accessories</option>
+            </select>
+          </div>
+          <div id="imgGrid" class="img-grid"></div>
+        </div>`;
+
+      $('#tabOrders').addEventListener('click', () => { adminTab = 'orders'; renderDashboard(); });
+      $('#tabImages').addEventListener('click', () => { adminTab = 'images'; renderDashboard(); });
+      $('#imgFilterSel').addEventListener('change', e => { imgFilter = e.target.value; paintImageAudit(); });
+      $('#imgCatSel').addEventListener('change', e => { imgCatFilter = e.target.value; paintImageAudit(); });
+      $('#refreshBtn').addEventListener('click', () => { fetchOrders(); toast('Orders refreshed'); });
+      $('#searchInput').addEventListener('input', e => { searchQ = e.target.value; paintDashboard(); });
+      $('#statusFilter').addEventListener('change', e => { filterStatus = e.target.value; paintDashboard(); });
+      $('#csvBtn').addEventListener('click', () => {
+        const rows = [['Order ID', 'Date', 'Status', 'Name', 'Phone', 'City', 'Address', 'Items', 'Total']];
+        orders.forEach(o => rows.push([o.id, o.createdAt, o.status, o.name, o.phone, o.city, o.address, (o.items || []).map(i => `${i.qty}x ${i.name}`).join('; '), o.total]));
+        const csv = rows.map(r => r.map(c => '"' + String(c || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        a.download = 'badar-traders-orders.csv';
+        a.click();
+      });
+      fetchCustomImages();
+      if (adminTab === 'images') paintImageAudit();
+
+      fetchOrders();
+      if (timer) clearInterval(timer);
+      timer = setInterval(fetchOrders, 15000);
+    }
+
+    document.addEventListener('change', async e => {
+      const id = e.target.dataset && e.target.dataset.statusId;
+      if (!id) return;
+      const newStatus = e.target.value;
+      try {
+        await fetch('/api/orders/' + encodeURIComponent(id), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin },
+          body: JSON.stringify({ status: newStatus })
+        });
+      } catch (err) { }
+      orders = orders.map(o => o.id === id ? { ...o, status: newStatus } : o);
+      saveLocalOrders(orders);
+      paintDashboard();
+      toast(`Order ${id} updated to ${newStatus}`);
+    });
+
+    document.addEventListener('click', async e => {
+      const edBtn = e.target.closest('[data-edit-img]');
+      if (edBtn) { openImgEditor(edBtn.dataset.editImg); return; }
+      const delBtn = e.target.closest('[data-del-id]');
+      const delId = delBtn ? delBtn.dataset.delId : (e.target.dataset && e.target.dataset.delId);
+      if (!delId) return;
+      if (!confirm(`Delete order ${delId}?`)) return;
+      try {
+        await fetch('/api/orders/' + encodeURIComponent(delId), {
+          method: 'DELETE',
+          headers: { 'x-admin-pin': pin }
+        });
+      } catch (err) { }
+      orders = orders.filter(o => o.id !== delId);
+      saveLocalOrders(orders);
+      paintDashboard();
+      toast(`Order ${delId} deleted`);
+    });
+
+    $('#logoutBtn').addEventListener('click', () => {
+      pin = '';
+      sessionStorage.removeItem(ADMIN_KEY);
+      renderLogin();
+    });
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        pin = '';
+        renderLogin();
+      }
+    });
+    $('#imClose').addEventListener('click', () => {
+      $('#imgModal').classList.remove('open');
+      $('#imgModal').setAttribute('aria-hidden', 'true');
+    });
+    $('#imGal').addEventListener('click', e => {
+      const rm = e.target.closest('[data-rm-gal]');
+      if (!rm) return;
+      editGallery.splice(Number(rm.dataset.rmGal), 1);
+      paintModalGallery();
+    });
+    $('#imAddUrl').addEventListener('click', () => {
+      const u = ($('#imUrl').value || '').trim();
+      if (!u) return;
+      editGallery.push(u);
+      $('#imUrl').value = '';
+      paintModalGallery();
+    });
+    $('#imFile').addEventListener('change', async e => {
+      const files = [...(e.target.files || [])];
+      for (const f of files) {
+        const dataUrl = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+        try {
+          const resp = await fetch('/api/products/' + encodeURIComponent(editPid) + '/images', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin },
+            body: JSON.stringify({ upload: { filename: f.name, dataUrl }, gallery: editGallery, source: $('#imSource').value || 'Store Original Photograph' })
+          });
+          const data = await resp.json();
+          if (resp.ok && data.uploadedUrl) {
+            editGallery.push(data.uploadedUrl);
+            toast('Uploaded: ' + f.name);
+          } else {
+            toast(data.error || 'Upload failed');
+          }
+        } catch (err) { toast('Server offline: start node server.js'); }
+      }
+      paintModalGallery();
+    });
+    $('#imSave').addEventListener('click', async () => {
+      if (!editPid) return;
+      try {
+        const resp = await fetch('/api/products/' + encodeURIComponent(editPid) + '/images', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin },
+          body: JSON.stringify({ primary: editGallery[0] || '', gallery: editGallery, source: $('#imSource').value || 'Verified Product Photo' })
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          customImages[editPid] = data.data;
+          paintImageAudit();
+          $('#imgModal').classList.remove('open');
+          $('#imgModal').setAttribute('aria-hidden', 'true');
+          toast('Product images saved!');
+        } else {
+          toast(data.error || 'Save failed');
+        }
+      } catch (err) { toast('Server offline: start node server.js'); }
+    });
+
+    if (pin) renderDashboard(); else renderLogin();
+  </script>
+</body>
+</html>

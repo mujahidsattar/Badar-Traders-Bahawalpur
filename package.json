@@ -5,9 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "node scripts/sync-public.js",
-    "dev": "node scripts/sync-public.js && wrangler dev",
-    "deploy": "node scripts/sync-public.js && wrangler deploy"
+    "build": "node build.js",
+    "dev": "node build.js && wrangler dev",
+    "deploy": "node build.js && wrangler deploy"
   },
   "engines": {
     "node": ">=16.0.0"
