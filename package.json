@@ -1,0 +1,12 @@
+{
+  "name": "badar-traders-bwp",
+  "version": "1.0.0",
+  "description": "BADAR TRADERS BWP - Online Electronics, Laptops & Accessories Store with Cash on Delivery and Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
